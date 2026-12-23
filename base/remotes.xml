@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="aegyce"
+          fetch="https://github.com/Aegyce/" />
+  <remote name="aegyce-ssh"
+          fetch="ssh://git@github.com/Aegyce/" />
+  <remote name="github"
+          fetch="https://github.com/" />
+
+  <default remote="aegyce"
+           revision="main"
+           sync-j="4" />
+</manifest>

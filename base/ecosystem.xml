@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- Ecosystem Layer: .agt toolchain and official agent marketplace -->
+  <project name="agt" path="Development/Tools/agt" groups="ecosystem" />
+  <project name="aegyce-marketplace" path="Development/Marketplace" groups="ecosystem" />
+</manifest>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- Official Aegyce public developer manifest -->
+  <include name="base/remotes.xml" />
+  <include name="base/agents.xml" />
+  <include name="base/ecosystem.xml" />
+  <include name="base/web.xml" />
+  <include name="base/references.xml" />
+</manifest>

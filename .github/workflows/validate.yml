@@ -1,0 +1,30 @@
+name: Validate manifests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Verify Python 3.12 runtime and CLI version
+        run: |
+          python3.12 --version
+          test "$(python3.12 scripts/aegyce-repo.py --version)" = "aegyce-repo 1.0"
+      - name: Run manifest unit tests
+        run: python3.12 -m unittest discover -s tests -v
+      - name: Validate default.xml and repository hygiene
+        run: python3.12 scripts/aegyce-repo.py validate --manifest default.xml --repo-hygiene

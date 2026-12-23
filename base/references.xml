@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- Optional Reference Layer: opt-in public reference repositories -->
+  <project name="ascii" path="Development/References/ascii" groups="references,notdefault" />
+  <project name="awesome-design-md" path="Development/References/awesome-design-md" groups="references,notdefault" />
+  <project name="archify" path="Development/References/archify" groups="references,notdefault" />
+  <project name="learn-claude-code" path="Development/References/learn-claude-code" revision="main" groups="references,notdefault" />
+  <project name="omacom/omarchy" path="Development/References/omarchy" remote="github" revision="quattro" groups="references,notdefault" />
+</manifest>
