@@ -93,20 +93,32 @@ class PublicManifestTests(unittest.TestCase):
         self.assertEqual(
             layer_counts,
             {
-                "agents": 1,
+                "agents": 6,
                 "ecosystem": 2,
                 "web": 1,
                 "references": 5,
             },
         )
-        self.assertEqual(len(manifest.projects), 9)
-        self.assertEqual(sum(1 for p in manifest.projects if not p.is_notdefault), 4)
+        self.assertEqual(len(manifest.projects), 14)
+        self.assertEqual(sum(1 for p in manifest.projects if not p.is_notdefault), 9)
         self.assertEqual(sum(1 for p in manifest.projects if p.is_notdefault), 5)
 
         by_path = {p.path: p for p in manifest.projects}
-        self.assertEqual(by_path["Development/Agents/builtin/Aesy"].name, "agent-aesy")
-        self.assertEqual(by_path["Development/Agents/builtin/Aesy"].groups, ("agents",))
-        self.assertEqual(by_path["Development/Agents/builtin/Aesy"].remote_url, "https://github.com/Aegyce/agent-aesy.git")
+        expected_agents = {
+            "Development/Agents/builtin/Aesy": "agent-aesy",
+            "Development/Agents/builtin/Aeco": "agent-aeco",
+            "Development/Agents/domain/AppCompat": "agent-app-compat",
+            "Development/Agents/domain/CodeCraft": "agent-codecraft",
+            "Development/Agents/domain/DocCraft": "agent-doccraft",
+            "Development/Agents/domain/SysOps": "agent-sysops",
+        }
+        for agent_path, agent_repo in expected_agents.items():
+            self.assertEqual(by_path[agent_path].name, agent_repo)
+            self.assertEqual(by_path[agent_path].groups, ("agents",))
+            self.assertEqual(
+                by_path[agent_path].remote_url,
+                f"https://github.com/Aegyce/{agent_repo}.git",
+            )
 
         self.assertEqual(by_path["Development/Tools/agt"].name, "agt")
         self.assertEqual(by_path["Development/Tools/agt"].groups, ("ecosystem",))
@@ -144,16 +156,16 @@ class PublicManifestTests(unittest.TestCase):
 
     def test_git_repo_virtual_group_filtering(self) -> None:
         manifest = MOD.parse_manifest(DEFAULT_MANIFEST)
-        self.assertEqual(len(MOD.select_projects(manifest, None)), 4)
-        self.assertEqual(len(MOD.select_projects(manifest, "default")), 4)
-        self.assertEqual(len(MOD.select_projects(manifest, "agents")), 1)
+        self.assertEqual(len(MOD.select_projects(manifest, None)), 9)
+        self.assertEqual(len(MOD.select_projects(manifest, "default")), 9)
+        self.assertEqual(len(MOD.select_projects(manifest, "agents")), 6)
         self.assertEqual(len(MOD.select_projects(manifest, "ecosystem")), 2)
         self.assertEqual(len(MOD.select_projects(manifest, "web")), 1)
         self.assertEqual(len(MOD.select_projects(manifest, "references")), 5)
-        self.assertEqual(len(MOD.select_projects(manifest, "default,-web")), 3)
+        self.assertEqual(len(MOD.select_projects(manifest, "default,-web")), 8)
         self.assertEqual(len(MOD.select_projects(manifest, "-agents")), 3)
-        self.assertEqual(len(MOD.select_projects(manifest, "default,references")), 9)
-        self.assertEqual(len(MOD.select_projects(manifest, "all")), 9)
+        self.assertEqual(len(MOD.select_projects(manifest, "default,references")), 14)
+        self.assertEqual(len(MOD.select_projects(manifest, "all")), 14)
 
     def test_validate_cli_and_hygiene(self) -> None:
         res = run_cli("validate", "--manifest", str(DEFAULT_MANIFEST), "--repo-hygiene", "--json")
@@ -161,8 +173,8 @@ class PublicManifestTests(unittest.TestCase):
         payload = json.loads(res.stdout)
         self.assertTrue(payload["ok"])
         self.assertEqual(payload["errors"], [])
-        self.assertEqual(payload["project_count"], 9)
-        self.assertEqual(payload["default_project_count"], 4)
+        self.assertEqual(payload["project_count"], 14)
+        self.assertEqual(payload["default_project_count"], 9)
         self.assertEqual(payload["optional_project_count"], 5)
         self.assertEqual(payload["remotes"], ["aegyce", "aegyce-ssh", "github"])
 

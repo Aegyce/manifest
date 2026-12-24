@@ -2,4 +2,9 @@
 <manifest>
   <!-- Agents Layer: open-source .agt agent repositories -->
   <project name="agent-aesy" path="Development/Agents/builtin/Aesy" groups="agents" />
+  <project name="agent-aeco" path="Development/Agents/builtin/Aeco" groups="agents" />
+  <project name="agent-app-compat" path="Development/Agents/domain/AppCompat" groups="agents" />
+  <project name="agent-codecraft" path="Development/Agents/domain/CodeCraft" groups="agents" />
+  <project name="agent-doccraft" path="Development/Agents/domain/DocCraft" groups="agents" />
+  <project name="agent-sysops" path="Development/Agents/domain/SysOps" groups="agents" />
 </manifest>
